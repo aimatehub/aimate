@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free AI Ad Copy Generator | AIMate</title>
+  <meta name="description" content="Create compelling advertising copy for your products and services with AIMate's AI Ad Copy Generator. Generate platform-ready ad text in seconds.">
+  <meta name="keywords" content="AI ad copy generator, free ad writer, advertising copy generator, Google Ads copy, social media ad copy">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://aimatehub.github.io/aimate/ad-copy-generator/">
+  <meta property="og:title" content="Free AI Ad Copy Generator | AIMate">
+  <meta property="og:description" content="Generate engaging ad copy for your business with AIMate.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aimatehub.github.io/aimate/ad-copy-generator/">
+  <meta name="theme-color" content="#100d24">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Arial,Helvetica,sans-serif;background:#100d24;color:#f7f5ff;line-height:1.7}
+    a{text-decoration:none;color:inherit}
+    .nav{max-width:1120px;margin:auto;padding:20px 22px;display:flex;justify-content:space-between;align-items:center}
+    .logo{font-size:25px;font-weight:800;letter-spacing:-1px}
+    .logo span{color:#a78bfa}
+    .nav a:last-child{background:#292044;padding:9px 17px;border-radius:10px;font-size:14px}
+    .hero{max-width:900px;margin:65px auto 45px;padding:0 22px;text-align:center}
+    .tag{display:inline-block;background:#251d40;color:#c4b5fd;border:1px solid #493b70;padding:6px 14px;border-radius:30px;font-size:13px}
+    h1{font-size:clamp(35px,7vw,58px);line-height:1.12;margin:22px 0;background:linear-gradient(90deg,#fff,#c4b5fd,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero p{max-width:680px;margin:auto;color:#b9b3ca;font-size:17px}
+    .wrap{max-width:1050px;margin:0 auto;padding:0 20px}
+    .panel{background:#19152e;border:1px solid #30284b;border-radius:20px;padding:30px;margin-bottom:55px;box-shadow:0 18px 55px #08061566}
+    .panel h2{font-size:23px;margin-bottom:8px}
+    .sub{color:#aaa3bd;font-size:14px;margin-bottom:23px}
+    label{display:block;font-size:14px;font-weight:600;margin:17px 0 7px}
+    input,textarea,select{width:100%;background:#100d24;border:1px solid #3a3155;border-radius:10px;padding:13px;color:#fff;font:inherit;outline:none}
+    input:focus,textarea:focus,select:focus{border-color:#a78bfa}
+    textarea{min-height:105px;resize:vertical}
+    select option{background:#19152e}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+    .btn{display:inline-block;border:0;border-radius:11px;padding:14px 22px;font-weight:700;cursor:pointer;font-size:15px}
+    .primary{width:100%;margin-top:23px;background:linear-gradient(100deg,#8b5cf6,#6d4bd1);color:white}
+    .result{display:none;margin-top:25px;background:#100d24;border:1px solid #40365e;border-radius:13px;padding:20px}
+    .result h3{margin-bottom:12px}
+    #output{white-space:pre-wrap;color:#e7e1f5;overflow-wrap:anywhere}
+    .copy{margin-top:17px;background:#30244d;color:white}
+    .features,.steps,.faq{max-width:1050px;margin:0 auto;padding:10px 20px 55px}
+    .section-title{text-align:center;font-size:29px;margin-bottom:25px}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+    .card{background:#19152e;border:1px solid #30284b;padding:22px;border-radius:15px}
+    .card h3{font-size:17px;margin-bottom:8px}
+    .card p{font-size:14px;color:#aaa3bd}
+    .steps ol{padding-left:22px;color:#c6bfd6}
+    .steps li{margin:12px 0;padding-left:5px}
+    .faq details{background:#19152e;border:1px solid #30284b;border-radius:12px;padding:16px 19px;margin:12px 0}
+    .faq summary{cursor:pointer;font-weight:700}
+    .faq details p{color:#b9b3ca;margin-top:10px;font-size:14px}
+    footer{text-align:center;padding:27px 15px;border-top:1px solid #30284b;color:#9991ad;font-size:13px}
+    footer a{color:#c4b5fd}
+    @media(max-width:650px){.hero{margin-top:42px}.panel{padding:21px 17px}.grid,.cards{grid-template-columns:1fr}.nav{padding:16px}.hero p{font-size:15px}}
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <a class="logo" href="https://aimatehub.github.io/aimate/">AI<span>Mate</span></a>
+    <a href="https://aimatehub.github.io/aimate/">← All Tools</a>
+  </nav>
+
+  <header class="hero">
+    <span class="tag">✦ AI Business Writing Tool</span>
+    <h1>AI Ad Copy Generator</h1>
+    <p>Create clear, persuasive advertising copy for your products and services. Choose your platform, describe your audience and generate copy tailored to your campaign.</p>
+  </header>
+
+  <main>
+    <section class="wrap">
+      <div class="panel">
+        <h2>Create Your Ad Copy</h2>
+        <p class="sub">Enter your campaign details to get started. Use only accurate product and business information.</p>
+
+        <form id="adForm">
+          <label for="product">Product or service</label>
+          <input id="product" required placeholder="e.g. Handmade leather wallets">
+
+          <label for="audience">Target audience</label>
+          <input id="audience" required placeholder="e.g. Adults interested in handmade accessories">
+
+          <div class="grid">
+            <div>
+              <label for="platform">Advertising platform</label>
+              <select id="platform">
+                <option>Google Ads</option>
+                <option>Facebook</option>
+                <option>Instagram</option>
+                <option>TikTok</option>
+                <option>LinkedIn</option>
+                <option>YouTube</option>
+                <option>General advertising</option>
+              </select>
+            </div>
+            <div>
+              <label for="language">Language</label>
+              <select id="language">
+                <option>English</option>
+                <option>Urdu</option>
+                <option>Spanish</option>
+                <option>French</option>
+                <option>German</option>
+                <option>Arabic</option>
+              </select>
+            </div>
+          </div>
+
+          <label for="offer">Offer or key selling point</label>
+          <textarea id="offer" placeholder="Optional: describe a real offer, feature, price or benefit."></textarea>
+
+          <button class="btn primary" type="submit">Generate Ad Copy ✨</button>
+        </form>
+
+        <div class="result" id="result">
+          <h3>Your Generated Ad Copy</h3>
+          <div id="output"></div>
+          <button class="btn copy" id="copyBtn" type="button">Copy Ad Copy</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="features">
+      <h2 class="section-title">Create Ads for Different Platforms</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>Google Ads</h3>
+          <p>Generate concise advertising text suited to search campaigns.</p>
+        </article>
+        <article class="card">
+          <h3>Social Media Ads</h3>
+          <p>Prepare promotional copy for Facebook, Instagram and TikTok.</p>
+        </article>
+        <article class="card">
+          <h3>Business Promotion</h3>
+          <p>Communicate your product or service clearly to your intended audience.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="steps">
+      <h2 class="section-title">How to Use the Ad Copy Generator</h2>
+      <ol>
+        <li>Enter the name or description of your product or service.</li>
+        <li>Describe the audience you want to reach.</li>
+        <li>Select your advertising platform and preferred language.</li>
+        <li>Add an optional offer or selling point using verified details.</li>
+        <li>Generate, review and copy your advertising text.</li>
+      </ol>
+    </section>
+
+    <section class="faq">
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <details>
+        <summary>What is an AI Ad Copy Generator?</summary>
+        <p>It is a writing tool that uses artificial intelligence to help create promotional text for products, services and advertising campaigns.</p>
+      </details>
+      <details>
+        <summary>Which advertising platforms are supported?</summary>
+        <p>You can select Google Ads, Facebook, Instagram, TikTok, LinkedIn, YouTube or general advertising.</p>
+      </details>
+      <details>
+        <summary>Can I choose the language?</summary>
+        <p>Yes. Select one of the available languages in the generator before creating your ad copy.</p>
+      </details>
+      <details>
+        <summary>Should I review AI-generated advertisements?</summary>
+        <p>Yes. Check all claims, prices, offers and product details before publishing an advertisement.</p>
+      </details>
+      <details>
+        <summary>Where can I create my ad copy?</summary>
+        <p>Use the AIMate Ad Copy Generator form above to enter your details and open the existing tool.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 <a href="https://aimatehub.github.io/aimate/">AIMate</a>. All rights reserved.</p>
+    <p>AI tools to help you work smarter.</p>
+  </footer>
+
+  <script>
+    document.getElementById("adForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const product = document.getElementById("product").value.trim();
+      const audience = document.getElementById("audience").value.trim();
+      const platform = document.getElementById("platform").value;
+      const language = document.getElementById("language").value;
+      const offer = document.getElementById("offer").value.trim();
+
+      const params = new URLSearchParams({
+        product: product,
+        audience: audience,
+        platform: platform,
+        language: language,
+        offer: offer
+      });
+
+      window.location.href =
+        "https://aimatehub.github.io/aimate/#/tool/ad-copy-generator?" + params.toString();
+    });
+
+    document.getElementById("copyBtn").addEventListener("click", async function() {
+      const text = document.getElementById("output").innerText;
+      try {
+        await navigator.clipboard.writeText(text);
+        this.textContent = "Copied!";
+      } catch (e) {
+        this.textContent = "Copy unavailable";
+      }
+    });
+  </script>
+</body>
+</html>
