@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Word Counter - Count Words & Characters | AIMate</title>
+<meta name="description" content="Count words, characters, sentences, paragraphs and estimated reading time instantly with the free AIMate Word Counter.">
+<meta name="keywords" content="word counter, character counter, online word counter, sentence counter, paragraph counter, reading time calculator">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aimatehub.github.io/aimate/word-counter/">
+<meta property="og:title" content="Free Word Counter | AIMate">
+<meta property="og:description" content="Instantly count words, characters, sentences and reading time.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aimatehub.github.io/aimate/word-counter/">
+<meta name="theme-color" content="#100d24">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;background:#100d24;color:#f7f5ff;line-height:1.7}
+a{text-decoration:none;color:inherit}
+.nav{max-width:1100px;margin:auto;padding:20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:800;letter-spacing:-1px}
+.logo span{color:#a78bfa}
+.nav-link{background:#292044;padding:9px 16px;border-radius:9px;font-size:14px}
+.hero{text-align:center;max-width:850px;margin:65px auto 40px;padding:0 20px}
+.tag{display:inline-block;padding:6px 14px;background:#251d40;color:#c4b5fd;border:1px solid #493b70;border-radius:30px;font-size:13px}
+h1{font-size:clamp(35px,7vw,58px);line-height:1.15;margin:20px 0;background:linear-gradient(90deg,#fff,#c4b5fd,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#b9b3ca;font-size:17px;max-width:680px;margin:auto}
+.wrap{max-width:1050px;margin:auto;padding:0 20px}
+.panel{background:#19152e;border:1px solid #30284b;border-radius:19px;padding:28px;margin-bottom:55px;box-shadow:0 18px 55px #08061566}
+.panel h2{font-size:23px;margin-bottom:7px}
+.sub{color:#aaa3bd;font-size:14px;margin-bottom:20px}
+textarea{width:100%;min-height:250px;resize:vertical;background:#100d24;border:1px solid #40365e;border-radius:12px;padding:17px;color:white;font:16px/1.7 Arial, sans-serif;outline:none}
+textarea:focus{border-color:#a78bfa}
+textarea::placeholder{color:#827a99}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:19px}
+.stat{background:#100d24;border:1px solid #30284b;border-radius:13px;padding:18px;text-align:center}
+.stat strong{display:block;font-size:30px;color:#c4b5fd;line-height:1.3}
+.stat span{font-size:13px;color:#aaa3bd}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+button{border:0;border-radius:9px;padding:11px 18px;font-weight:700;cursor:pointer;font-size:14px}
+.secondary{background:#30244d;color:#fff}
+.clear{background:#392337;color:#ffb4c2}
+.info{margin-top:18px;color:#aaa3bd;font-size:13px}
+.section{max-width:1050px;margin:auto;padding:10px 20px 55px}
+.section-title{text-align:center;font-size:29px;margin-bottom:25px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.card{background:#19152e;border:1px solid #30284b;padding:22px;border-radius:15px}
+.card h3{font-size:17px;margin-bottom:8px}
+.card p{font-size:14px;color:#aaa3bd}
+.steps ol{padding-left:23px;color:#c6bfd6}
+.steps li{margin:12px 0}
+.faq details{background:#19152e;border:1px solid #30284b;border-radius:12px;padding:16px 19px;margin:12px 0}
+.faq summary{cursor:pointer;font-weight:700}
+.faq details p{color:#b9b3ca;margin-top:10px;font-size:14px}
+footer{text-align:center;padding:27px 15px;border-top:1px solid #30284b;color:#9991ad;font-size:13px}
+footer a{color:#c4b5fd}
+@media(max-width:650px){.hero{margin-top:40px}.panel{padding:20px 16px}.stats{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:1fr}.stat strong{font-size:25px}}
+</style>
+</head>
+<body>
+<nav class="nav">
+<a class="logo" href="https://aimatehub.github.io/aimate/">AI<span>Mate</span></a>
+<a class="nav-link" href="https://aimatehub.github.io/aimate/">← All Tools</a>
+</nav>
+
+<header class="hero">
+<span class="tag">✦ Free Online Writing Utility</span>
+<h1>Word Counter</h1>
+<p>Count words, characters, sentences and paragraphs instantly. Check your text length and estimated reading time with this simple online word counter.</p>
+</header>
+
+<main>
+<section class="wrap">
+<div class="panel">
+<h2>Count Your Text</h2>
+<p class="sub">Type or paste your text below. Your statistics update automatically.</p>
+
+<textarea id="textInput" placeholder="Start typing or paste your text here..."></textarea>
+
+<div class="stats">
+<div class="stat"><strong id="words">0</strong><span>Words</span></div>
+<div class="stat"><strong id="characters">0</strong><span>Characters</span></div>
+<div class="stat"><strong id="noSpaces">0</strong><span>Characters Without Spaces</span></div>
+<div class="stat"><strong id="sentences">0</strong><span>Sentences</span></div>
+<div class="stat"><strong id="paragraphs">0</strong><span>Paragraphs</span></div>
+<div class="stat"><strong id="reading">0 min</strong><span>Estimated Reading Time</span></div>
+</div>
+
+<div class="actions">
+<button class="secondary" id="copyBtn" type="button">Copy Text</button>
+<button class="clear" id="clearBtn" type="button">Clear Text</button>
+</div>
+<p class="info">Reading time is estimated at 200 words per minute. Actual reading speed may vary.</p>
+</div>
+</section>
+
+<section class="section">
+<h2 class="section-title">What Can You Count?</h2>
+<div class="cards">
+<article class="card">
+<h3>Word Count</h3>
+<p>Find the total number of words in essays, articles, assignments and other writing.</p>
+</article>
+<article class="card">
+<h3>Character Count</h3>
+<p>Count all characters, including spaces and punctuation marks.</p>
+</article>
+<article class="card">
+<h3>Reading Time</h3>
+<p>Get an approximate reading time based on the length of your text.</p>
+</article>
+</div>
+</section>
+
+<section class="section steps">
+<h2 class="section-title">How to Use the Word Counter</h2>
+<ol>
+<li>Open the text box above.</li>
+<li>Type your content or paste existing text.</li>
+<li>View the updated word and character statistics.</li>
+<li>Check sentences, paragraphs and estimated reading time.</li>
+<li>Copy your text or clear the box to start again.</li>
+</ol>
+</section>
+
+<section class="section faq">
+<h2 class="section-title">Frequently Asked Questions</h2>
+<details>
+<summary>What is a word counter?</summary>
+<p>A word counter is an online utility that calculates the number of words in a piece of text.</p>
+</details>
+<details>
+<summary>Does this tool count spaces?</summary>
+<p>Yes. It displays both total characters and characters without spaces.</p>
+</details>
+<details>
+<summary>How is reading time calculated?</summary>
+<p>The estimate uses an average reading speed of 200 words per minute. Individual reading speeds differ.</p>
+</details>
+<details>
+<summary>Can I count words in an essay?</summary>
+<p>Yes. Paste your essay into the text box to view its word count and other text statistics.</p>
+</details>
+<details>
+<summary>Is my text sent to an AI service?</summary>
+<p>This page calculates text statistics directly in your browser. The counting script does not send the text to an AI service.</p>
+</details>
+</section>
+</main>
+
+<footer>
+<p>© 2026 <a href="https://aimatehub.github.io/aimate/">AIMate</a>. All rights reserved.</p>
+<p>AI tools to help you work smarter.</p>
+</footer>
+
+<script>
+const input=document.getElementById("textInput");
+const $=id=>document.getElementById(id);
+
+function updateCounts(){
+  const text=input.value;
+  const trimmed=text.trim();
+
+  const words=trimmed ? (trimmed.match(/\S+/g)||[]).length : 0;
+  const characters=text.length;
+  const noSpaces=text.replace(/\s/g,"").length;
+
+  const sentenceParts=text.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[];
+  const sentences=trimmed ? sentenceParts.filter(s=>s.trim()).length : 0;
+
+  const paragraphs=trimmed
+    ? text.split(/\n\s*\n/).filter(p=>p.trim()).length
+    : 0;
+
+  const reading=words===0 ? "0 min" : (words/200<1 ? "< 1 min" : Math.ceil(words/200)+" min");
+
+  $("words").textContent=words.toLocaleString();
+  $("characters").textContent=characters.toLocaleString();
+  $("noSpaces").textContent=noSpaces.toLocaleString();
+  $("sentences").textContent=sentences.toLocaleString();
+  $("paragraphs").textContent=paragraphs.toLocaleString();
+  $("reading").textContent=reading;
+}
+
+input.addEventListener("input",updateCounts);
+
+$("clearBtn").addEventListener("click",()=>{
+  input.value="";
+  updateCounts();
+  input.focus();
+});
+
+$("copyBtn").addEventListener("click",async()=>{
+  if(!input.value){
+    $("copyBtn").textContent="Nothing to Copy";
+    return;
+  }
+  try{
+    await navigator.clipboard.writeText(input.value);
+    $("copyBtn").textContent="Copied!";
+  }catch(e){
+    input.select();
+    $("copyBtn").textContent="Select and Copy";
+  }
+  setTimeout(()=>$("copyBtn").textContent="Copy Text",1800);
+});
+</script>
+</body>
+</html>
